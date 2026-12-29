@@ -57,7 +57,17 @@ export default async function PostDetailPage({ params }: Props) {
 
   if (!data) notFound();
 
-  const serieses = getSeries(data.series);
+  const serieses = getSeries(data.series).map(
+    ({ href, title, tags, date, cover, img, blurDataURL }) => ({
+      href,
+      title,
+      tags,
+      date,
+      cover,
+      img,
+      blurDataURL,
+    })
+  );
 
   return (
     <>
@@ -73,8 +83,9 @@ export default async function PostDetailPage({ params }: Props) {
       <Giscus />
       {!!serieses.length && (
         <PostSeriesContainer
+          key={data.href}
           series={data.series!}
-          title={data.title}
+          currentHref={data.href}
           list={serieses}
         />
       )}

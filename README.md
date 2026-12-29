@@ -91,6 +91,8 @@ tags:
   - React
 date: 2026.10.23
 cover: "./cover.png"
+series: "26-weekly" # 선택: 같은 이름끼리 시리즈로 묶입니다
+featured: false # 선택: true면 메인 슬라이드 후보 (최신 4개만 노출)
 ---
 
 ![설명](./1.png)

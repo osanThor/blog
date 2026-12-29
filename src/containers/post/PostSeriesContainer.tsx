@@ -1,17 +1,44 @@
-"use clinet";
+"use client";
 
 import { Post } from "#site/content";
 import Img from "@/components/common/Img";
+import PaginationButtons from "@/components/posts/PaginationButtons";
 import Link from "next/link";
+import { useRef, useState } from "react";
+
+const PAGE_SIZE = 10;
+
+// 클라이언트로 전달되는 데이터이므로 본문(content)은 제외하고 필요한 필드만 받는다
+export type SeriesItem = Pick<
+  Post,
+  "href" | "title" | "tags" | "date" | "cover" | "img" | "blurDataURL"
+>;
 
 type Props = {
   series: string;
-  title: string;
-  list: Post[];
+  currentHref: string;
+  list: SeriesItem[];
 };
-export default function PostSeriesContainer({ series, title, list }: Props) {
+export default function PostSeriesContainer({
+  series,
+  currentHref,
+  list,
+}: Props) {
+  const ref = useRef<HTMLDivElement>(null);
+  // 현재 보고 있는 글이 포함된 페이지에서 시작
+  const [page, setPage] = useState(() => {
+    const index = list.findIndex((item) => item.href === currentHref);
+    return Math.floor(Math.max(index, 0) / PAGE_SIZE) + 1;
+  });
+  const visibleList = list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+  const handleChangePage = (nextPage: number) => {
+    setPage(nextPage);
+    ref.current?.scrollIntoView({ block: "start" });
+  };
+
   return (
-    <div className="w-full mb-10 mt-5">
+    <div ref={ref} className="w-full mb-10 mt-5 scroll-mt-20">
       <div className="text-xl font-bold flex items-center gap-2 mb-5">
         시리즈
         <Link
@@ -23,11 +50,11 @@ export default function PostSeriesContainer({ series, title, list }: Props) {
         </Link>
       </div>
       <ul className="flex flex-col gap-10">
-        {list.map((item) => {
-          const isSamePost = title === item.title;
+        {visibleList.map((item) => {
+          const isSamePost = currentHref === item.href;
           return (
             <li
-              key={item.title}
+              key={item.href}
               className="group flex flex-col content-visibility-auto contain-intrinsic-size-[auto_1000px]"
             >
               <Link
@@ -67,6 +94,16 @@ export default function PostSeriesContainer({ series, title, list }: Props) {
           );
         })}
       </ul>
+      {list.length > PAGE_SIZE && (
+        <div className="mt-10">
+          <PaginationButtons
+            currentPage={page}
+            total={list.length}
+            pageSize={PAGE_SIZE}
+            onChange={handleChangePage}
+          />
+        </div>
+      )}
     </div>
   );
 }
