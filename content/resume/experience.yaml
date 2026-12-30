@@ -11,13 +11,15 @@
 - company: 딜러타이어
   role: Frontend Developer
   start: "2025.09"
-  summary: 타이어 커머스 플랫폼의 주문·결제 영역 프론트엔드 개발을 담당하고 있습니다.
+  summary: 타이어 커머스 플랫폼에서 주문·결제를 비롯한 핵심 구매 흐름의 개발과 운영 안정화를 담당하고 있습니다.
   highlights:
+    - 배포 직후 발생하는 청크 로딩 실패의 자동 복구 체계를 구축하고, 주문·결제·입력 중에는 새로고침을 차단해 사용자의 작업 상태 보호
+    - 배포 전 브라우저 검증을 자동화하고 Playwright 14개 시나리오와 CloudWatch 모니터링으로 장애 예방·추적 체계 마련
+    - 운영 중인 서비스를 Pages Router에서 App Router로 점진적으로 전환하며, 라우터 의존성을 분리해 기존 URL과 사용자 동선 유지
     - Amplitude로 구매 퍼널 이탈 구간을 분석하고 5단계 결제 플로우를 2~3단계로 재설계해 결제 완료율 2.2배 향상
-    - 라우트 단위 코드 스플리팅과 Dynamic Import로 초기 번들을 줄여 FCP 1.03s 단축
-    - SSR 환경에 React Query Hydration을 도입해 초기 진입 시 중복 API 요청 제거
-    - 할인율 계산 로직을 UI에서 분리해 가격 정책 변경 시 코드 수정 없이 대응
-  stack: [React, Next.js, TypeScript, React Query, Amplitude]
+    - 라우트 단위 코드 스플리팅으로 FCP를 1.03s 단축하고, React Query Hydration으로 초기 진입 시 중복 API 요청 제거
+    - 차량 조회·등록 API를 v2로 전환하며 중복 요청을 방지하고, 조회 실패 시 수동 등록으로 이어지는 대체 경로 설계
+  stack: [React, Next.js, TypeScript, React Query, Playwright, CloudWatch, Amplitude]
 
 - company: 소프트랩스
   role: Frontend Developer
